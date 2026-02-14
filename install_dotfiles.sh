@@ -6,14 +6,14 @@ REPO_URL="https://github.com/AkashAswal5/dotfiles.git"
 
 echo "linking dotfiles  \n zsh, zellij"
 
-if ! is_installed "stow"; then 
+if ! is_installed "stow"; then
   echo "Install stow first"
   exit 1
-fi 
+fi
 
 cd ~
 
-# check if the repository exists or not 
+# check if the repository exists or not
 if [ -d "$DOTFILES"]; then
   echo "Respository '$DOTFILES' already exists. \n want forcefull clone press 1"
   # complete logic here
@@ -26,12 +26,15 @@ if [ $? -eq 0 ]; then
   echo "removing old configs"
   rm -rf ~/.config/zellij
   rm -rf ~/.zshrc
+  rm -rf ~/.bashrc
+
 
   cd "$DOTFILES"
   stow zellij
-  stow zellij
+  stow zsh
+  stow bash
 
-else 
+else
   echo "Failed to clone the repository."
   exit 1
 fi
