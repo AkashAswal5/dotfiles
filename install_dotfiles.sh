@@ -48,4 +48,10 @@ else
   exit 1
 fi
 
+
+# export ZDOTDIR="$HOME/.dotfiles/zsh"  --> path in .zshrc --> for saving zsh configs like .zshrc, .zshenv
+mkdir -p "$HOME/.dotfiles/zsh"
+touch "$HOME/.dotfiles/zsh/.zshenv" "$HOME/.dotfiles/zsh/.zshrc"
+
+
 filget "Lets go"

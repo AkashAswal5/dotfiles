@@ -8,10 +8,10 @@ alias zs="zellij --layout ~/dotfiles/zellij/.config/zellij/dev-setup.kdl"
 
 
 alias v="nvim"                                                                 
-export TERMINAL=kitty
+# export TERMINAL=kitty
 
 export ZDOTDIR="$HOME/.dotfiles/zsh"
-export TERMINAL=kitty
+# export TERMINAL=kitty
 export EDITOR=nvim
 
 alias update='sudo pacman -Syu'
