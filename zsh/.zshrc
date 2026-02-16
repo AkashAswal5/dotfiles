@@ -1,6 +1,6 @@
-figlet -f standard AgniVigil                                                   
-alias ll='ls -alF --color=auto'                                                
-                                                                               
+figlet -f standard AgniVigil
+alias ll='ls -alF --color=auto'
+
 alias zc="zellij"                                                              
 # alias zc="zellij --layout compact"                                                              
 alias zs="zellij --layout ~/dotfiles/zellij/.config/zellij/dev-setup.kdl"
@@ -13,10 +13,9 @@ export EDITOR=nvim
 
 # alias update='sudo pacman -Syu'
 
-
-. "$HOME/.atuin/bin/env"
-
-eval "$(atuin init zsh)"
+#   . "$HOME/.atuin/bin/env"
+#   
+#   eval "$(atuin init zsh)"
 
 
 
