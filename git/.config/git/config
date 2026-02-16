@@ -28,7 +28,7 @@
 	autoupdate = true        # Apply stored conflict resolutions automatically
 [user]
 	name = AkashAswal5
-	email = 149291029+AkashAswal5@users.noreply.github.com
+	email = aswalakash072@gmail.com
 [credential "https://github.com"]
 	helper = 
 	helper = !/usr/bin/gh auth git-credential
