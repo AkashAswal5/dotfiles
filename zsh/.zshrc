@@ -1,5 +1,21 @@
 figlet -f standard AgniVigil
+cowsay "fire ha kaya" 
+TRAPEXIT() {
+  [[ -t 1 ]] && cowsay " BYE "
+  # sleep 2
+}
+
+# eza alternative of ls 
+# options : --no-filesize --no-time --no-permissions --grid
+alias ls='eza --long --color=always --icons=always --no-user'
 alias ll='ls -alF --color=auto'
+
+alias la='eza -lah --icons'
+alias lt='eza -T'
+alias lt2='eza -T --level=2 --icons'
+alias lt3='eza -T --level=3'
+alias lt4='eza -T --level=4'
+alias lt5='eza -T --level=5'
 
 alias zc="zellij"                                                              
 # alias zc="zellij --layout compact"                                                              
@@ -91,7 +107,7 @@ ZSH_THEME="robbyrussell"
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git)
+plugins=(git zsh-syntax-highlighting zsh-autosuggestions)
 
 source $ZSH/oh-my-zsh.sh
 
@@ -109,6 +125,8 @@ source $ZSH/oh-my-zsh.sh
 #   export EDITOR='nvim'
 # fi
 
+export VISUAL="nvim"
+
 # Compilation flags
 # export ARCHFLAGS="-arch $(uname -m)"
 
@@ -123,3 +141,21 @@ source $ZSH/oh-my-zsh.sh
 # Example aliases
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
+#
+
+
+# fzf key bindings and FZF completion
+eval "$(fzf --zsh)"
+alias f="fzf"
+# alias nf='nvim $(fzf)'
+# alias nr='file=$(fzf) && [ -n "$file" ] && nvim "$file"'
+alias ff='nvim $(fzf --preview="cat {}")'
+# alias ff='nvim $(fd --type f | fzf)'
+
+
+# zoxide alternative of cd
+eval "$(zoxide init zsh --cmd cd)"
+
+
+
+
