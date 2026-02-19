@@ -1,24 +1,24 @@
 figlet -f standard AgniVigil
-cowsay "fire ha kaya" 
-TRAPEXIT() {
-  [[ -t 1 ]] && cowsay " BYE "
-  # sleep 2
-}
+# cowsay "fire ha kaya" 
+# TRAPEXIT() {
+#   [[ -t 1 ]] && cowsay " BYE "
+#   # sleep 2
+# }
 
 # eza alternative of ls 
 # options : --no-filesize --no-time --no-permissions --grid
-alias ls='eza --long --color=always --icons=always --no-user'
-alias ll='ls -alF --color=auto'
-
-alias la='eza -lah --icons'
-
-alias lt='eza -T --icons'                 # full tree (no limit)
-alias lt1='eza -T --level=1 --icons'
-alias lt2='eza -T --level=2 --icons'
-alias lt3='eza -T --level=3 --icons'
-alias lt4='eza -T --level=4 --icons'
-alias lt5='eza -T --level=5 --icons'
-
+# alias ls='eza --long --color=always --icons=always --no-user'
+# alias ll='ls -alF --color=auto'
+# 
+# alias la='eza -lah --icons'
+# 
+# alias lt='eza -T --icons'                 # full tree (no limit)
+# alias lt1='eza -T --level=1 --icons'
+# alias lt2='eza -T --level=2 --icons'
+# alias lt3='eza -T --level=3 --icons'
+# alias lt4='eza -T --level=4 --icons'
+# alias lt5='eza -T --level=5 --icons'
+ 
 alias zc="zellij"                                                              
 # alias zc="zellij --layout compact"                                                              
 alias zs="zellij --layout ~/dotfiles/zellij/.config/zellij/dev-setup.kdl"
@@ -111,6 +111,9 @@ ZSH_THEME="robbyrussell"
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(git zsh-syntax-highlighting zsh-autosuggestions)
+ 
+# Accepting historical suggestion using shift + tab
+bindkey '^[[Z' autosuggest-accept
 
 source $ZSH/oh-my-zsh.sh
 
@@ -122,11 +125,11 @@ source $ZSH/oh-my-zsh.sh
 # export LANG=en_US.UTF-8
 
 # Preferred editor for local and remote sessions
-# if [[ -n $SSH_CONNECTION ]]; then
-#   export EDITOR='vim'
-# else
-#   export EDITOR='nvim'
-# fi
+ if [[ -n $SSH_CONNECTION ]]; then
+   export EDITOR='vim'
+ else
+   export EDITOR='nvim'
+ fi
 
 export VISUAL="nvim"
 
@@ -155,10 +158,8 @@ alias f="fzf"
 alias ff='nvim $(fzf --preview="cat {}")'
 # alias ff='nvim $(fd --type f | fzf)'
 
-
 # zoxide alternative of cd
 eval "$(zoxide init zsh --cmd cd)"
 
-
-
-
+# enable vi mode --> use vim-style keybindings in command line
+set -o vi
