@@ -11,17 +11,20 @@ alias ls='eza --long --color=always --icons=always --no-user'
 alias ll='ls -alF --color=auto'
 
 alias la='eza -lah --icons'
-alias lt='eza -T'
+
+alias lt='eza -T --icons'                 # full tree (no limit)
+alias lt1='eza -T --level=1 --icons'
 alias lt2='eza -T --level=2 --icons'
-alias lt3='eza -T --level=3'
-alias lt4='eza -T --level=4'
-alias lt5='eza -T --level=5'
+alias lt3='eza -T --level=3 --icons'
+alias lt4='eza -T --level=4 --icons'
+alias lt5='eza -T --level=5 --icons'
 
 alias zc="zellij"                                                              
 # alias zc="zellij --layout compact"                                                              
 alias zs="zellij --layout ~/dotfiles/zellij/.config/zellij/dev-setup.kdl"
 
 alias v="nvim"
+alias n="nvim"
 
 # export ZDOTDIR="$HOME/.dotfiles/zsh"
 # export TERMINAL=kitty
