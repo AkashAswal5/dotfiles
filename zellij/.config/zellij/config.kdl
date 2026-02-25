@@ -281,7 +281,7 @@ web_client {
 //   - true
 //   - false (Default)
 // 
-simplified_ui true
+ simplified_ui true
  
 // Choose the theme that is specified in the themes section.
 // Default: default
@@ -378,7 +378,7 @@ pane_frames false
 //   - system (default)
 //   - primary
 // 
-// copy_clipboard "primary"
+copy_clipboard "primary"
  
 // Enable automatic copying (and clearing) of selection when releasing mouse
 // Default: true
