@@ -1,0 +1,11 @@
+[init]
+	defaultBranch = main
+[user]
+	email = 149291029+AkashAswal5@users.noreply.github.com
+	name = AkashAswal5
+[alias]
+	s = status
+	c = commit
+	co = checkout
+	br = branch
+	l = log --oneline
