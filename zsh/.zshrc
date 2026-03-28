@@ -4,6 +4,7 @@ figlet -f slant -c "AgniVigil" | lolcat
 
 # Path to your Oh My Zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
+autoload -Uz compinit && compinit   
 
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time Oh My Zsh is loaded, in which case,
@@ -72,6 +73,9 @@ ZSH_THEME="robbyrussell"
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(git zsh-syntax-highlighting zsh-autosuggestions)
+source ~/.oh-my-zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+source ~/.oh-my-zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+source ~/.oh-my-zsh/plugins/zsh-autocomplete/zsh-autocomplete.plugin.zsh   
 
 source $ZSH/oh-my-zsh.sh
 
@@ -138,4 +142,18 @@ export SDKMAN_DIR="$HOME/.sdkman"
 [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
 
 # file=$(fzf) && [ -n "$file" ] && nvim "$file"  
+
+export PATH="$PATH:$HOME/dev/scripts/"
+
+# Set the format for timestamps in history (use %D for date, %T for time)
+export HISTTIMEFORMAT="%F %T "
+# alias tp='while sleep 1;do tput sc;tput cup 0 $(($(tput cols)-29));date;tput rc;done &'
+
+alias temp='curl wttr.in/bengaluru'
+
+# curl cheat.sh/qutebrowser 
+c() {
+  curl -m 10 "https://cheat.sh/$1" | less 2>/dev/null || printf '%s\n' "[ERROR] Something broke"
+}
+
 
