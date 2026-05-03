@@ -9,3 +9,6 @@
 	co = checkout
 	br = branch
 	l = log --oneline
+
+# [includeIf "gitdir:~/product_security_work/"]
+# path = ~/.gitconfig-office

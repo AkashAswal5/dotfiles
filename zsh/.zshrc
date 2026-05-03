@@ -93,8 +93,22 @@ else
   export EDITOR='nvim'
 fi
 
+# start SSH agent
+# eval "$(ssh-agent -s)"
+# add Keys
+# ssh-add ~/.ssh/id_ed25519_personal
+# ssh-add ~/.ssh/id_ed25519_office
+# ssh-add --apple-use-keychain ~/.ssh/id_ed25519_personal
+# ssh-add --apple-use-keychain ~/.ssh/id_ed25519_office
+
 # vi mode
 bindkey -v
+
+
+# bindkey '^I' autosuggest-accept-or-complete
+# # Optional styling
+# ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=8"
+
 
 # Yank to clipboard
 function vi-yank-xclip {
@@ -120,7 +134,7 @@ alias v="nvim"
 alias zs="zellij --layout ~/.config/zellij/my-dev-setup.kdl"
 alias zc="zellij --layout compact"
 alias zm="zellij --layout ~/.config/zellij/layouts/minimal.kdl"
-alias ll="ls -la"
+alias ll="ls -latr"
 # Accepting historical suggestion using shift + tab
 bindkey '^[[Z' autosuggest-accept
 
@@ -156,4 +170,19 @@ c() {
   curl -m 10 "https://cheat.sh/$1" | less 2>/dev/null || printf '%s\n' "[ERROR] Something broke"
 }
 
+tmpfiles() {
+  nvim "$(mktemp /tmp/hahaha.XXXXX)"
+}
 
+# tmpfiles() {
+#   local file
+#   file=$(mktemp /tmp/hahaha.XXXXX)
+#   nvim "$file"
+#   rm -f "$file"
+# }
+#
+#
+
+### MANAGED BY RANCHER DESKTOP START (DO NOT EDIT)
+export PATH="/Users/akasha/.rd/bin:$PATH"
+### MANAGED BY RANCHER DESKTOP END (DO NOT EDIT)
