@@ -84,7 +84,8 @@ source $ZSH/oh-my-zsh.sh
 # export MANPATH="/usr/local/man:$MANPATH"
 
 # You may need to manually set your language environment
-# export LANG=en_US.UTF-8
+ export LANG=en_US.UTF-8
+ export LC_ALL=en_US.UTF-8
 
 # Preferred editor for local and remote sessions
 if [[ -n $SSH_CONNECTION ]]; then
@@ -163,7 +164,7 @@ export PATH="$PATH:$HOME/dev/scripts/"
 export HISTTIMEFORMAT="%F %T "
 # alias tp='while sleep 1;do tput sc;tput cup 0 $(($(tput cols)-29));date;tput rc;done &'
 
-alias temp='curl wttr.in/bengaluru'
+alias temperature='curl wttr.in/bengaluru'
 
 # curl cheat.sh/qutebrowser 
 c() {
@@ -186,3 +187,8 @@ tmpfiles() {
 ### MANAGED BY RANCHER DESKTOP START (DO NOT EDIT)
 export PATH="/Users/akasha/.rd/bin:$PATH"
 ### MANAGED BY RANCHER DESKTOP END (DO NOT EDIT)
+#
+
+# System Script 
+source ~/dev/bash-scripts/system_script/*
+

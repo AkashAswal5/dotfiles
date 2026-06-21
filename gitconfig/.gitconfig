@@ -1,8 +1,5 @@
 [init]
 	defaultBranch = main
-[user]
-	email = 149291029+AkashAswal5@users.noreply.github.com
-	name = AkashAswal5
 [alias]
 	s = status
 	c = commit
@@ -12,3 +9,13 @@
 
 # [includeIf "gitdir:~/product_security_work/"]
 # path = ~/.gitconfig-office
+#[user]
+#	name = user.email
+#	email = akasha@tekion.com
+[user]
+#	name = akasha_tkinc
+#	email = akasha@tekion.com
+	name = akashaswal5
+	email = aswalakash072@gmail.com
+[rerere]
+	enabled = true
