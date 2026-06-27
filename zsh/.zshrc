@@ -159,7 +159,11 @@ alias ff='nvim $(fzf --preview="cat {}")'
 # alias ff='nvim $(fd --type f | fzf)'
 
 # zoxide alternative of cd
-eval "$(zoxide init zsh --cmd cd)"
+eval "$(zoxide init zsh --cmd zo)"
 
 # enable vi mode --> use vim-style keybindings in command line
 set -o vi
+
+
+# make man command interactive
+function mann() { man "$1" | bat -l man --style=numbers}
