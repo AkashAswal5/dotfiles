@@ -1,48 +1,10 @@
-figlet -f standard AgniVigil
-# cowsay "fire ha kaya" 
-# TRAPEXIT() {
-#   [[ -t 1 ]] && cowsay " BYE "
-#   # sleep 2
-# }
-
-# eza alternative of ls 
-# options : --no-filesize --no-time --no-permissions --grid
-# alias ls='eza --long --color=always --icons=always --no-user'
-# alias ll='ls -alF --color=auto'
-# 
-# alias la='eza -lah --icons'
-# 
-# alias lt='eza -T --icons'                 # full tree (no limit)
-# alias lt1='eza -T --level=1 --icons'
-# alias lt2='eza -T --level=2 --icons'
-# alias lt3='eza -T --level=3 --icons'
-# alias lt4='eza -T --level=4 --icons'
-# alias lt5='eza -T --level=5 --icons'
- 
-alias zc="zellij"                                                              
-# alias zc="zellij --layout compact"                                                              
-alias zs="zellij --layout ~/dotfiles/zellij/.config/zellij/dev-setup.kdl"
-
-alias v="nvim"
-alias n="nvim"
-
-# export ZDOTDIR="$HOME/.dotfiles/zsh"
-# export TERMINAL=kitty
-export EDITOR=nvim
-
-# alias update='sudo pacman -Syu'
-
-#   . "$HOME/.atuin/bin/env"
-#   
-#   eval "$(atuin init zsh)"
-
-
-
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
+figlet -f slant -c "AgniVigil" | lolcat 
 
 # Path to your Oh My Zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
+autoload -Uz compinit && compinit   
 
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time Oh My Zsh is loaded, in which case,
@@ -111,9 +73,9 @@ ZSH_THEME="robbyrussell"
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(git zsh-syntax-highlighting zsh-autosuggestions)
- 
-# Accepting historical suggestion using shift + tab
-bindkey '^[[Z' autosuggest-accept
+source ~/.oh-my-zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+source ~/.oh-my-zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+source ~/.oh-my-zsh/plugins/zsh-autocomplete/zsh-autocomplete.plugin.zsh   
 
 source $ZSH/oh-my-zsh.sh
 
@@ -122,16 +84,40 @@ source $ZSH/oh-my-zsh.sh
 # export MANPATH="/usr/local/man:$MANPATH"
 
 # You may need to manually set your language environment
-# export LANG=en_US.UTF-8
+ export LANG=en_US.UTF-8
+ export LC_ALL=en_US.UTF-8
 
 # Preferred editor for local and remote sessions
- if [[ -n $SSH_CONNECTION ]]; then
-   export EDITOR='vim'
- else
-   export EDITOR='nvim'
- fi
+if [[ -n $SSH_CONNECTION ]]; then
+  export EDITOR='vim'
+else
+  export EDITOR='nvim'
+fi
 
-export VISUAL="nvim"
+# start SSH agent
+# eval "$(ssh-agent -s)"
+# add Keys
+# ssh-add ~/.ssh/id_ed25519_personal
+# ssh-add ~/.ssh/id_ed25519_office
+# ssh-add --apple-use-keychain ~/.ssh/id_ed25519_personal
+# ssh-add --apple-use-keychain ~/.ssh/id_ed25519_office
+
+# vi mode
+bindkey -v
+
+
+# bindkey '^I' autosuggest-accept-or-complete
+# # Optional styling
+# ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=8"
+
+
+# Yank to clipboard
+function vi-yank-xclip {
+  zle vi-yank
+  echo "$CUTBUFFER" | pbcopy
+}
+zle -N vi-yank-xclip
+bindkey -M vicmd 'y' vi-yank-xclip
 
 # Compilation flags
 # export ARCHFLAGS="-arch $(uname -m)"
@@ -145,10 +131,68 @@ export VISUAL="nvim"
 # For a full list of active aliases, run `alias`.
 #
 # Example aliases
+alias v="nvim"
+alias zs="zellij --layout ~/.config/zellij/my-dev-setup.kdl"
+alias zc="zellij --layout compact"
+alias zm="zellij --layout ~/.config/zellij/layouts/minimal.kdl"
+alias ll="ls -latr"
+# Accepting historical suggestion using shift + tab
+bindkey '^[[Z' autosuggest-accept
+
+# FZF
+bindkey -s '^f' 'file=$(fzf) && [ -n "$file" ] && nvim "$file"\n'
+
+# zoxide
+eval "$(zoxide init zsh)"
+
+
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
+export PATH="$PATH:$HOME/go/bin"
+export PATH="$PATH:$HOME/bin"
+export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
+
+#THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
+export SDKMAN_DIR="$HOME/.sdkman"
+[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+
+# file=$(fzf) && [ -n "$file" ] && nvim "$file"  
+
+export PATH="$PATH:$HOME/dev/scripts/"
+
+# Set the format for timestamps in history (use %D for date, %T for time)
+export HISTTIMEFORMAT="%F %T "
+# alias tp='while sleep 1;do tput sc;tput cup 0 $(($(tput cols)-29));date;tput rc;done &'
+
+alias temperature='curl wttr.in/bengaluru'
+
+# curl cheat.sh/qutebrowser 
+c() {
+  curl -m 10 "https://cheat.sh/$1" | less 2>/dev/null || printf '%s\n' "[ERROR] Something broke"
+}
+
+tmpfiles() {
+  nvim "$(mktemp /tmp/hahaha.XXXXX)"
+}
+
+# tmpfiles() {
+#   local file
+#   file=$(mktemp /tmp/hahaha.XXXXX)
+#   nvim "$file"
+#   rm -f "$file"
+# }
+#
 #
 
+### MANAGED BY RANCHER DESKTOP START (DO NOT EDIT)
+export PATH="/Users/akasha/.rd/bin:$PATH"
+### MANAGED BY RANCHER DESKTOP END (DO NOT EDIT)
+#
+
+# System Script 
+source ~/dev/bash-scripts/system_script/*
+
+function mann() { man "$1" | bat -l man --style=numbers}
 
 # fzf key bindings and FZF completion
 eval "$(fzf --zsh)"
@@ -158,12 +202,3 @@ alias f="fzf"
 alias ff='nvim $(fzf --preview="cat {}")'
 # alias ff='nvim $(fd --type f | fzf)'
 
-# zoxide alternative of cd
-eval "$(zoxide init zsh --cmd zo)"
-
-# enable vi mode --> use vim-style keybindings in command line
-set -o vi
-
-
-# make man command interactive
-function mann() { man "$1" | bat -l man --style=numbers}
