@@ -158,13 +158,17 @@ export SDKMAN_DIR="$HOME/.sdkman"
 
 # file=$(fzf) && [ -n "$file" ] && nvim "$file"  
 
-export PATH="$PATH:$HOME/dev/scripts/"
+# export PATH="$PATH:$HOME/dev/scripts/"
 
 # Set the format for timestamps in history (use %D for date, %T for time)
 export HISTTIMEFORMAT="%F %T "
 # alias tp='while sleep 1;do tput sc;tput cup 0 $(($(tput cols)-29));date;tput rc;done &'
 
-alias temperature='curl wttr.in/bengaluru'
+# alias temperature='curl wttr.in/bengaluru'
+temperature() {
+  local city="${1:-bengaluru}"
+  curl "wttr.in/${city}"
+}
 
 # curl cheat.sh/qutebrowser 
 c() {
@@ -184,11 +188,6 @@ tmpfiles() {
 #
 #
 
-### MANAGED BY RANCHER DESKTOP START (DO NOT EDIT)
-export PATH="/Users/akasha/.rd/bin:$PATH"
-### MANAGED BY RANCHER DESKTOP END (DO NOT EDIT)
-#
-
 # System Script 
 source ~/dev/bash-scripts/system_script/*
 
@@ -201,4 +200,11 @@ alias f="fzf"
 # alias nr='file=$(fzf) && [ -n "$file" ] && nvim "$file"'
 alias ff='nvim $(fzf --preview="cat {}")'
 # alias ff='nvim $(fd --type f | fzf)'
+
+# print schedule for july
+p() {
+	cat "/home/agni/my-space/weekly_report/july_schedule.md"
+}
+
+
 
