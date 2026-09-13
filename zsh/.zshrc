@@ -75,7 +75,7 @@ ZSH_THEME="robbyrussell"
 plugins=(git zsh-syntax-highlighting zsh-autosuggestions)
 source ~/.oh-my-zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
 source ~/.oh-my-zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-source ~/.oh-my-zsh/plugins/zsh-autocomplete/zsh-autocomplete.plugin.zsh   
+# source ~/.oh-my-zsh/plugins/zsh-autocomplete/zsh-autocomplete.plugin.zsh   
 
 source $ZSH/oh-my-zsh.sh
 
@@ -185,10 +185,45 @@ tmpfiles() {
 #
 
 ### MANAGED BY RANCHER DESKTOP START (DO NOT EDIT)
-export PATH="/Users/akasha/.rd/bin:$PATH"
+# export PATH="/Users/akasha/.rd/bin:$PATH"
 ### MANAGED BY RANCHER DESKTOP END (DO NOT EDIT)
 #
 
 # System Script 
-source ~/dev/bash-scripts/system_script/*
+# source ~/dev/bash-scripts/system_script/*
+
+# export NODE_EXTRA_CA_CERTS=$HOME/corporate-ca.pem
+# export ANTHROPIC_MODEL="claude-sonnet-4-6"
+
+export ANTHROPIC_BASE_URL=https://llm-gateway-prod.growwcorp.in/anthropic
+export ANTHROPIC_API_KEY=""
+export CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1
+export ANTHROPIC_MODEL=claude-sonnet-5
+
+
+export ORCA_SECURITY_PROJECT_KEY="pre-commit-scan"
+export ORCA_SECURITY_API_TOKEN=""
+
+
+# 1. Define the search function
+fif() {
+  local file
+  file=$(rg --line-number --no-heading --smart-case "${1:-.}" | fzf \
+    --delimiter : \
+    --preview 'bat --color=always --highlight-line {2} {1} 2>/dev/null || head -n 100 {1}' \
+    --preview-window 'up,60%,border-bottom,+{2}-10')
+  
+  if [ -n "$file" ]; then
+    nvim "$(echo "$file" | cut -d: -f1)" +"$(echo "$file" | cut -d: -f2)"
+  fi
+}
+
+# 2. Create a Zsh widget for the function
+zle -N fif_widget fif
+
+# 3. Bind the widget to Ctrl+G
+bindkey '^A' fif_widget
+
+
+export PATH="$HOME/.local/bin:$PATH"
 
