@@ -13,9 +13,19 @@
 #	name = user.email
 #	email = akasha@tekion.com
 [user]
+	# name = akashas_groww
+	# email = akashas@groww.in
 #	name = akasha_tkinc
 #	email = akasha@tekion.com
-	name = akashaswal5
-	email = aswalakash072@gmail.com
+	name = aka4755
+	email = akabodeuk@gmail.com
 [rerere]
 	enabled = true
+[core]
+	hooksPath = /Users/akashas/.git-templates/hooks
+[credential "https://github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential

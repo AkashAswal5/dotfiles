@@ -145,6 +145,8 @@ bindkey -s '^f' 'file=$(fzf) && [ -n "$file" ] && nvim "$file"\n'
 # zoxide
 eval "$(zoxide init zsh)"
 
+# alias for claude
+alias x="opencode"
 
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
@@ -192,17 +194,8 @@ tmpfiles() {
 # System Script 
 # source ~/dev/bash-scripts/system_script/*
 
-# export NODE_EXTRA_CA_CERTS=$HOME/corporate-ca.pem
-# export ANTHROPIC_MODEL="claude-sonnet-4-6"
-
-export ANTHROPIC_BASE_URL=https://llm-gateway-prod.growwcorp.in/anthropic
-export ANTHROPIC_API_KEY=""
-export CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1
-export ANTHROPIC_MODEL=claude-sonnet-5
-
-
-export ORCA_SECURITY_PROJECT_KEY="pre-commit-scan"
-export ORCA_SECURITY_API_TOKEN=""
+# Secrets are kept in ~/.zsh_secrets (never committed)
+[[ -s "$HOME/.zsh_secrets" ]] && source "$HOME/.zsh_secrets"
 
 
 # 1. Define the search function
@@ -227,3 +220,9 @@ bindkey '^A' fif_widget
 
 export PATH="$HOME/.local/bin:$PATH"
 
+
+# opencode
+export PATH=/Users/akashas/.opencode/bin:$PATH
+export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
+export HOMEBREW_NO_INSECURE_REDIRECT=1
