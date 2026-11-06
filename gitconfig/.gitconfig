@@ -22,7 +22,7 @@
 [rerere]
 	enabled = true
 [core]
-	hooksPath = /Users/akashas/.git-templates/hooks
+	hooksPath = ~/.git-templates/hooks
 [credential "https://github.com"]
 	helper = 
 	helper = !/opt/homebrew/bin/gh auth git-credential
